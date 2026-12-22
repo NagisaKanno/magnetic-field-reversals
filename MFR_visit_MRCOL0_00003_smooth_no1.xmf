@@ -1,0 +1,40 @@
+<?xml version="1.0" ?>
+<!DOCTYPE Xdmf SYSTEM "Xdmf.dtd" []>
+<Xdmf Version="2.0">
+  <Domain>
+    <Grid Name="mesh" GridType="Uniform">
+      <!-- Define the topology: 3D uniform grid -->
+      <Topology TopologyType="3DCoRectMesh" NumberOfElements="100 100 100"/>
+      <!-- Define the geometry (origin + spacing) -->
+      <Geometry GeometryType="ORIGIN_DXDYDZ">
+        <DataItem Dimensions="3" NumberType="Float" Precision="8" Format="HDF">
+          MFR_visit_MRCOL0_00003_smooth_no1.h5:/Origin
+        </DataItem>
+        <DataItem Dimensions="3" NumberType="Float" Precision="8" Format="HDF">
+          MFR_visit_MRCOL0_00003_smooth_no1.h5:/DxDyDz
+        </DataItem>
+      </Geometry>
+      <Attribute Name="Bx" AttributeType="Scalar" Center="Node">
+        <DataItem Dimensions="100 100 100" NumberType="Float" Precision="8" Format="HDF">
+          MFR_visit_MRCOL0_00003_smooth_no1.h5:/Bx
+        </DataItem>
+      </Attribute>
+      <Attribute Name="By" AttributeType="Scalar" Center="Node">
+        <DataItem Dimensions="100 100 100" NumberType="Float" Precision="8" Format="HDF">
+          MFR_visit_MRCOL0_00003_smooth_no1.h5:/By
+        </DataItem>
+      </Attribute>
+      <Attribute Name="Bz" AttributeType="Scalar" Center="Node">
+        <DataItem Dimensions="100 100 100" NumberType="Float" Precision="8" Format="HDF">
+          MFR_visit_MRCOL0_00003_smooth_no1.h5:/Bz
+        </DataItem>
+      </Attribute>
+      <!-- Boolean scalar field -->
+      <Attribute Name="xmf boolean" AttributeType="Scalar" Center="Node">
+        <DataItem Format="HDF" Dimensions="100 100 100" NumberType="Int" Precision="4">
+          MFR_visit_MRCOL0_00003_smooth_no1.h5:/reversal_loc
+        </DataItem>
+      </Attribute>
+    </Grid>
+  </Domain>
+</Xdmf>
